@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Assistant V2</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-glow"></div>
+        <div class="brand">
+          <div class="brand-icon">TA</div>
+          <div>
+            <h1>旅行助手</h1>
+            <p>Travel Assistant V2</p>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <span>智能行程规划</span>
+          <strong>杭州 · 美食 · 自驾</strong>
+          <p>多轮对话收集偏好，实时生成行程草稿。</p>
+        </div>
+
+        <section class="panel login-panel" id="loginPanel">
+          <h2>登录</h2>
+          <label for="userIdInput">User ID</label>
+          <div class="input-row">
+            <input id="userIdInput" type="text" placeholder="例如：u1" autocomplete="off" />
+            <button id="loginBtn" class="primary-btn">登录</button>
+          </div>
+          <p class="hint">这里先用 user_id 模拟登录，不做密码认证。</p>
+        </section>
+
+        <section class="panel session-panel hidden" id="sessionPanel">
+          <div class="panel-title-row">
+            <h2>对话</h2>
+            <button id="logoutBtn" class="ghost-btn small-btn">退出</button>
+          </div>
+
+          <label for="sessionIdInput">Session ID</label>
+          <div class="input-row">
+            <input id="sessionIdInput" type="text" placeholder="例如：s1" autocomplete="off" />
+            <button id="createSessionBtn" class="primary-btn">进入</button>
+          </div>
+
+          <button id="newSessionBtn" class="secondary-btn full-btn">创建随机新对话</button>
+          <button id="resetSessionBtn" class="danger-btn full-btn">重置当前对话</button>
+
+          <div class="current-info">
+            <p><span>User:</span> <strong id="currentUser">-</strong></p>
+            <p><span>Session:</span> <strong id="currentSession">-</strong></p>
+          </div>
+        </section>
+
+        <section class="panel status-panel hidden" id="statusPanel">
+          <h2>状态</h2>
+          <div class="status-item">
+            <span>Stage</span>
+            <strong id="stageText">-</strong>
+          </div>
+          <div class="status-item">
+            <span>Intent</span>
+            <strong id="intentText">-</strong>
+          </div>
+          <div class="status-item">
+            <span>Decision</span>
+            <strong id="decisionText">-</strong>
+          </div>
+          <div class="status-item">
+            <span>Finalized</span>
+            <strong id="finalizedText">-</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-area">
+        <header class="chat-header">
+          <div>
+            <h2 id="chatTitle">请先登录并进入一个对话</h2>
+            <p id="chatSubtitle">输入 user_id 和 session_id 后开始多轮旅行规划。</p>
+          </div>
+          <div class="api-config">
+            <label for="apiBaseInput">API Base</label>
+            <input id="apiBaseInput" type="text" value="http://127.0.0.1:8000" />
+          </div>
+        </header>
+
+        <section id="messages" class="messages">
+          <div class="empty-state">
+            <div class="empty-icon">✈</div>
+            <h3>开始你的旅行规划</h3>
+            <p>例如：我想去杭州玩三天，喜欢美食，住舒适型，自驾。</p>
+          </div>
+        </section>
+
+        <section class="plan-drawer" id="planDrawer">
+          <div class="plan-header">
+            <h3>当前草稿 / 行程计划</h3>
+            <button id="togglePlanBtn" class="ghost-btn small-btn">隐藏</button>
+          </div>
+          <div class="plan-content">
+            <h4>Draft</h4>
+            <pre id="draftJson">{}</pre>
+            <h4>Latest Plan</h4>
+            <pre id="planJson">null</pre>
+          </div>
+        </section>
+
+        <footer class="composer">
+          <textarea id="messageInput" rows="1" placeholder="输入你的旅行需求，按 Enter 发送，Shift + Enter 换行" disabled></textarea>
+          <button id="sendBtn" class="send-btn" disabled>发送</button>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
